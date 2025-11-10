@@ -1,0 +1,39 @@
+.phone-verification-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: var(--spacing-xl);
+  background-color: var(--color-background);
+}
+
+.phone-verification-content {
+  max-width: 400px;
+  text-align: center;
+}
+
+.phone-verification-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  margin: 0 auto var(--spacing-xl);
+  border-radius: 50%;
+  background-color: rgba(34, 158, 217, 0.1);
+  color: var(--color-primary);
+}
+
+.phone-verification-title {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-md);
+}
+
+.phone-verification-description {
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin-bottom: var(--spacing-xxl);
+}

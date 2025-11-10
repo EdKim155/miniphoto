@@ -1,0 +1,29 @@
+.home-screen {
+  min-height: 100vh;
+  background-color: var(--color-background-secondary);
+  padding-bottom: var(--spacing-xxl);
+}
+
+.home-header {
+  padding: var(--spacing-xxl) var(--spacing-lg);
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  color: white;
+  text-align: center;
+  animation: slideDown var(--transition-slow);
+}
+
+.home-title {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--spacing-xs);
+}
+
+.home-subtitle {
+  font-size: var(--font-size-base);
+  opacity: 0.9;
+}
+
+.home-sections {
+  padding: var(--spacing-lg);
+  animation: fadeIn var(--transition-slow);
+}

@@ -1,0 +1,98 @@
+.my-bookings-screen {
+  min-height: 100vh;
+  background-color: var(--color-background-secondary);
+}
+
+.my-bookings-content {
+  padding: var(--spacing-lg);
+  animation: fadeIn var(--transition-slow);
+}
+
+.my-bookings-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.booking-card {
+  padding: var(--spacing-lg);
+}
+
+.booking-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-lg);
+}
+
+.booking-card-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-md);
+  background-color: rgba(34, 158, 217, 0.1);
+  flex-shrink: 0;
+}
+
+.booking-card-day {
+  font-size: 20px;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+  line-height: 1;
+}
+
+.booking-card-month {
+  font-size: 11px;
+  color: var(--color-primary);
+  text-transform: uppercase;
+}
+
+.booking-card-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.booking-card-title {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.booking-card-time,
+.booking-card-location {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.booking-card-status {
+  flex-shrink: 0;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+}
+
+.status-scheduled {
+  background-color: rgba(34, 158, 217, 0.1);
+  color: var(--color-primary);
+}
+
+.status-in-progress {
+  background-color: rgba(52, 199, 89, 0.1);
+  color: #34C759;
+}
+
+.status-completed {
+  background-color: rgba(142, 142, 147, 0.1);
+  color: #8E8E93;
+}
+
+.status-cancelled {
+  background-color: rgba(255, 59, 48, 0.1);
+  color: #FF3B30;
+}
