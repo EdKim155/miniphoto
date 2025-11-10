@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { BrowserRouter } from 'react-router-dom'
 import WebApp from '@twa-dev/sdk'
 import { AppRouter } from './routes/AppRouter'
@@ -7,8 +7,6 @@ import { AuthProvider } from './contexts/AuthContext'
 import './App.css'
 
 function App() {
-  const [isReady, setIsReady] = useState(false)
-
   useEffect(() => {
     // Initialize Telegram WebApp
     WebApp.ready()
@@ -20,18 +18,7 @@ function App() {
 
     // Enable closing confirmation
     WebApp.enableClosingConfirmation()
-
-    setIsReady(true)
   }, [])
-
-  if (!isReady) {
-    return (
-      <div className="app-loading">
-        <div className="loading-spinner" />
-        <p>Загрузка...</p>
-      </div>
-    )
-  }
 
   return (
     <BrowserRouter>

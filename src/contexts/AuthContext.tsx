@@ -20,39 +20,31 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [needsPhoneVerification, setNeedsPhoneVerification] = useState(false)
 
   useEffect(() => {
-    // Simulate authentication check
-    const authenticateUser = async () => {
+    // Fast authentication for local testing
+    const authenticateUser = () => {
       try {
-        // In real app, this would call backend API with initData
-        // For now, use mock data based on telegram user
-
-        if (tgUser) {
-          // Simulate API delay
-          await new Promise(resolve => setTimeout(resolve, 500))
-
-          // Mock: Check if user exists in system
-          // For demo, we'll create a user based on telegram data
-          const mockUser: User = {
-            id: tgUser.id.toString(),
-            telegramId: tgUser.id,
-            firstName: tgUser.first_name,
-            lastName: tgUser.last_name,
-            // For demo: assign role based on user ID
-            // In real app, this comes from backend
-            role: getUserRoleFromId(tgUser.id),
-            phone: tgUser.username ? '+79000000000' : undefined // Mock phone
-          }
-
-          // If no phone, request it
-          if (!mockUser.phone) {
-            setNeedsPhoneVerification(true)
-          } else {
-            setUser(mockUser)
-          }
+        // Create mock user immediately
+        const mockUser: User = tgUser ? {
+          id: tgUser.id.toString(),
+          telegramId: tgUser.id,
+          firstName: tgUser.first_name,
+          lastName: tgUser.last_name,
+          role: getUserRoleFromId(tgUser.id),
+          phone: '+79000000000'
+        } : {
+          // Fallback test user if no Telegram data (for local testing)
+          id: '12345',
+          telegramId: 12345,
+          firstName: 'Тестовый',
+          lastName: 'Пользователь',
+          role: UserRole.CLIENT, // Change to ADMIN or DIRECTOR to test other roles
+          phone: '+79000000000'
         }
+
+        setUser(mockUser)
+        setIsLoading(false)
       } catch (error) {
         console.error('Authentication error:', error)
-      } finally {
         setIsLoading(false)
       }
     }
@@ -107,10 +99,13 @@ export function useAuth() {
 
 // Helper function to assign role based on telegram ID (for demo)
 function getUserRoleFromId(telegramId: number): UserRole {
-  // For demo purposes:
-  // If ID ends with 0-6: client
-  // If ID ends with 7-8: admin
-  // If ID ends with 9: director
+  // 🔧 FOR TESTING: Uncomment one line below to force a specific role
+  // return UserRole.CLIENT
+  // return UserRole.ADMIN
+  // return UserRole.DIRECTOR
+
+  // Default: role based on last digit of Telegram ID
+  // 0-6: client, 7-8: admin, 9: director
   const lastDigit = telegramId % 10
 
   if (lastDigit >= 9) return UserRole.DIRECTOR
